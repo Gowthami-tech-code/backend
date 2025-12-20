@@ -7,7 +7,7 @@ const userRouter = require("./route/user_router");
 const nodemailer=require("nodemailer");
 
 const app = express();
-const port = 5000;
+const port = process.env.PORT || 5000;
 
 app.use(cors());
 app.use(express.json());
@@ -17,14 +17,14 @@ const transporter = nodemailer.createTransport({
     port: 465,
     secure: true,
     auth: {
-        user: "gowthaminellipudi19@gmail.com",
-        pass: "vhckvhduveqsnxmk"
+        user: process.env.EMAIL_USER,
+        pass: process.env.EMAIL_PASS
     }
 });
 
 function sendMail(to, sub, msg) {
     return transporter.sendMail({
-        from: "gowthaminellipudi19@gmail.com",
+        from: process.env.EMAIL_USER,
         to: to,
         subject: sub,
         html: msg
